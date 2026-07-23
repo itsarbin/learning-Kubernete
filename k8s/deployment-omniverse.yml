@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omniverse-deployment
+spec:
+  replicas: 3
+
+
+  selector:
+    matchLabels:
+      app: omniverse
+
+
+  template:
+    metadata:
+      labels:
+       app: omniverse
+
+
+    spec:
+      containers:
+      - name: omniverse-container
+        image: omniverse-image
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 8080
+
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
