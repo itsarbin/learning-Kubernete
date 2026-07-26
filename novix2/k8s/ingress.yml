@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: novix2
+  labels:
+    app.kubernetes.io/name: novix2
+spec:
+  ingressClassName: nginx
+  rules:
+
+  - http:
+      paths:
+      - pathType: Prefix
+        path: "/api/sandbox"
+        backend:
+          service:
+            name: sandbox2-service
+            port: 
+              number: 80
+
+  - host: "*.preview.localhost"
+    http:
+     paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+           service:
+              name: router2-service
+              port:
+                number: 80           

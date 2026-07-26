@@ -1,0 +1,49 @@
+import {k8sCoreV1Api} from './config.js';
+
+export const createPod = async (sandboxId)=>{
+
+    const podManifest = {
+        apiVersion: 'v1',
+        kind: 'Pod',
+        metadata: {
+            name: `sandbox-pod-${sandboxId}`,
+            labels: {
+                app: 'sandbox-pod',
+                sandboxId: sandboxId
+         
+            }
+        },
+        spec: {
+            containers: [
+                {
+                    name: 'sandbox-container',
+                    image: 'template2',
+                    imagePullPolicy: 'Always',
+                    ports: [
+                        {
+                            containerPort: 5173,
+                            name: 'http'
+                        }
+                    ],
+                    resources: {
+                        requests: {
+                            cpu: '250m',
+                            memory: '500Mi'
+                        },
+                        limits: {
+                            cpu: '500m',
+                            memory: '1Gi'
+                        }
+                    }
+                }
+            ]
+        }
+    }
+
+    const response = await k8sCoreV1Api.createNamespacedPod({
+        namespace: 'default',
+        body: podManifest
+    });
+
+    return response;
+}
